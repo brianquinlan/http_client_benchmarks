@@ -18,21 +18,14 @@ import 'package:ok_http/ok_http.dart';
 /// (`android/app/src/main/res/xml/network_security_config.xml`) trusts for
 /// connections to the server.
 ///
-/// The clients are skipped in the scenarios that would exhaust the app's
-/// memory (and so end the run).
+/// `OkHttpClient` is skipped in `download-cancel`, which would exhaust the
+/// app's memory (and so end the run).
 List<ClientVariant> createAndroidClientVariants(BenchmarkServer server) {
   const okHttpSkipped = {
     'download-cancel':
         'OkHttpClient keeps receiving responses after their streams are '
         'cancelled, which slows down the runs that follow and exhausts the '
         "app's memory",
-  };
-  final cronetSkipped = {
-    for (final scenario in createScenarios())
-      if (scenario.category == Categories.uploads)
-        scenario.id:
-            'CronetClient keeps request bodies in memory after the requests '
-            "complete, which exhausts the app's memory",
   };
   return [
     for (final protocol in [
@@ -55,7 +48,6 @@ List<ClientVariant> createAndroidClientVariants(BenchmarkServer server) {
         client: 'CronetClient',
         protocol: protocol,
         factory: CronetClient.defaultCronetEngine,
-        skippedScenarios: cronetSkipped,
       ),
     ClientVariant(
       client: 'CronetClient',
@@ -74,7 +66,6 @@ List<ClientVariant> createAndroidClientVariants(BenchmarkServer server) {
         ),
         closeEngine: true,
       ),
-      skippedScenarios: cronetSkipped,
     ),
   ];
 }
