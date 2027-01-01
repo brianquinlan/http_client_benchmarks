@@ -20,6 +20,7 @@ dependencies:
       url: https://github.com/dart-lang/http.git
       path: pkgs/ok_http
       ref: master
+    version: 0.1.1
 
 dev_dependencies:
   dart_flutter_team_lints: ^3.5.0

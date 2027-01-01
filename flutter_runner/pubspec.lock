@@ -60,10 +60,11 @@ packages:
   cronet_http:
     dependency: "direct main"
     description:
-      path: "../.dart_tool/cronet_http_exp"
-      relative: true
-    source: path
-    version: "1.10.3-wip"
+      name: cronet_http
+      sha256: "45a7558392f587008ad90683f4d95f6c9237df48961bf106ef2838ae41a37a31"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.10.3"
   crypto:
     dependency: transitive
     description:
@@ -309,10 +310,10 @@ packages:
     description:
       path: "pkgs/ok_http"
       ref: master
-      resolved-ref: "9cdb8daf7b579745520c5b854afd3a70df5f9b2a"
+      resolved-ref: a7c8642b94acd6966b6f2fcaf8c1e3d218b53aa2
       url: "https://github.com/dart-lang/http.git"
     source: git
-    version: "0.1.1-wip"
+    version: "0.1.1"
   package_config:
     dependency: transitive
     description:
