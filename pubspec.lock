@@ -100,10 +100,11 @@ packages:
   cupertino_http:
     dependency: "direct main"
     description:
-      path: "../http/pkgs/cupertino_http"
-      relative: true
-    source: path
-    version: "3.2.0-wip"
+      name: cupertino_http
+      sha256: a600064b6723adb69e73aacdd18fee4bd58c478cbc41e0c3b12ec486c6305197
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.3.0"
   dart_flutter_team_lints:
     dependency: "direct dev"
     description:
